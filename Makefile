@@ -1,10 +1,43 @@
-all: naughty-newt
+all: run run-naughty-newt run-button run-entry-box run-multiple-windows run-radio-button
 
-naughty-newt: $(FILE_NAME)
+naughty-newt:
 	gcc form.c main.c -l newt -o naughty-newt
+
+basic-newt:
+	gcc examples/basic-newt.c -l newt -o basic-newt
+
+button:
+	gcc examples/button.c -l newt -o button
+
+entry-box:
+	gcc examples/entry-box.c -l newt -o entry-box
+
+multiple-windows:
+	gcc examples/multiple-windows.c -l newt -o multiple-windows
+
+radio-button:
+	gcc examples/radio-button.c -l newt -o radio-button
 
 run: naughty-newt
 	./naughty-newt
 
+run-naughty-newt: naughty-newt
+	./naughty-newt
+
+run-basic-newt: basic-newt
+	./basic-newt
+
+run-button: button
+	./button
+
+run-entry-box: entry-box
+	./entry-box
+
+run-multiple-windows: multiple-windows
+	./multiple-windows
+
+run-radio-button: radio-button
+	./radio-button
+
 clean:
-	rm -f program
+	rm naughty-newt button entry-box multiple-windows radio-button
