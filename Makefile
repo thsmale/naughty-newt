@@ -1,10 +1,9 @@
-FILE_NAME = main.c
-all: naught-newt
+all: naughty-newt
 
-program: $(FILE_NAME)
-	gcc $(FILE_NAME) -l newt -o naughty-newt
+naughty-newt: $(FILE_NAME)
+	gcc form.c main.c -l newt -o naughty-newt
 
-run: program
+run: naughty-newt
 	./naughty-newt
 
 clean:
