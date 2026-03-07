@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-void main(void) {
+int main(void) {
     newtComponent form, checkbox, rb[3], button;
     char cbValue;
     int i;
@@ -39,4 +39,6 @@ void main(void) {
 
     /* But the checkbox's value is stored locally */
     printf("checkbox value: '%c'\n", cbValue);
+
+    return 0;
 }
