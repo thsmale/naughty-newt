@@ -7,7 +7,7 @@ int main(void) {
     newtComponent naughtyNewtEntryLabel, naughtyNewtEntry;
     newtComponent checkBox;
     newtComponent radioButtonGuidance, radioButton[3];
-    char * naughtyNewtEntryValue;
+    const char * naughtyNewtEntryValue;
     char * naughtyNewtCheckBoxValue;
     // Init internal data structures & place terminal in raw mode
     int ret = newtInit();
