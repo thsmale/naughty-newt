@@ -37,7 +37,7 @@ int main(void) {
     newtInit();
     newtCls();
     show_window_one();
-    sleep(5);
+    sleep(2);
     show_window_two();
     newtFinished();
 }
