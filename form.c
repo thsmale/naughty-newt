@@ -1,22 +1,20 @@
 #include "form.h"
 
-int naughtyNewtForm(void) {
+int naughtyNewtForm(struct FormData *formData) {
     newtComponent form, formGuidance, submitButton, cancelButton;
     newtComponent naughtyNewtEntryLabel, naughtyNewtEntry;
     newtComponent checkBox;
     newtComponent radioButtonGuidance, radioButton[3];
-    const char * naughtyNewtEntryValue;
-    char * naughtyNewtCheckBoxValue;
 
     formGuidance = newtLabel(10, 1, "Find out if you are a naughty newt.");
 
     naughtyNewtEntryLabel = newtLabel(10, 3, "Type naughty newt:");
     naughtyNewtEntry = newtEntry(
-        29, 3, NULL, 20, &naughtyNewtEntryValue, NEWT_FLAG_SCROLL | NEWT_FLAG_RETURNEXIT
+        29, 3, NULL, 20, &formData->entryValue, NEWT_FLAG_SCROLL | NEWT_FLAG_RETURNEXIT
     ); 
 
     // Default sequence is " *", alternatively, NULL could be passed.
-    checkBox = newtCheckbox(10, 5, "Check the box if you are a naughty newt.", '*', " *", naughtyNewtCheckBoxValue);
+    checkBox = newtCheckbox(10, 5, "Check the box if you are a naughty newt.", '*', " *", &formData->checkBoxValue);
 
     radioButtonGuidance = newtLabel(10, 7, "Select your favorite animal.");
     radioButton[0] = newtRadiobutton(10, 8, "Newt", 1, NULL);
@@ -43,15 +41,16 @@ int naughtyNewtForm(void) {
     );
     newtRunForm(form);
 
-    // Print results from form
-    printf("naughtyNewtEntryValue: %s\n", naughtyNewtEntryValue);
+    // Since og reference will be destroyed when the form is
+    formData->entryValue = strdup(formData->entryValue);
     // If this value is null, newtCheckboxGetValue must be used to get the value
-    if (naughtyNewtCheckBoxValue == NULL) {
-        printf("naughtyNewtCheckBoxValue: %c\n", newtCheckboxGetValue(checkBox));
+    if (&formData->checkBoxValue == NULL) {
+        formData->checkBoxValue = newtCheckboxGetValue(checkBox);
     }
+    // Get the radio button value
     for (int i = 0; i < 3; ++i) {
         if (newtRadioGetCurrent(radioButton[0]) == radioButton[i]) {
-            printf("radio button picked: %d\n", i);
+            formData->radioButtonValue = i;
         }
     }
 

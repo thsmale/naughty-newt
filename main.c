@@ -23,7 +23,8 @@ int main(void) {
     }
 
     // Invoke the form
-	ret = naughtyNewtForm();
+    struct FormData formData;
+	ret = naughtyNewtForm(&formData);
 	if (ret != 0) {
 		fprintf(stderr, "An error occurred running the naughty newt form.\n");
 		exit(EXIT_FAILURE);
@@ -38,12 +39,19 @@ int main(void) {
 		exit(EXIT_FAILURE);
 	}
 
-    // Terminate program
+    // Terminate Newt program
     ret = newtFinished();
     if (ret != 0) {
         fprintf(stderr, "An error occurred while terminating newt.\n");
         exit(EXIT_FAILURE);
     }
+
+    // Print results from form
+    printf("The values you submitted in the form\n");
+    printf("naughtyNewtEntryValue: %s\n", formData.entryValue);
+    printf("naughtyNewtCheckBoxValue: %c\n", formData.checkBoxValue);
+    printf("radio button picked: %d\n", formData.radioButtonValue);
+
 	return 0;
 }
 
