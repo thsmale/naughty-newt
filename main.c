@@ -42,7 +42,7 @@ int main(void) {
 
     // Show the results
     createWindow();
-	ret = naughtyNewtResults();
+	ret = naughtyNewtResults(formData);
     handleError(ret, "An error occurred running the naughty newt results.\n");
     newtPopWindow();
 
