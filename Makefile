@@ -40,4 +40,4 @@ run-radio-button: radio-button
 	./radio-button
 
 clean:
-	rm naughty-newt button entry-box multiple-windows radio-button
+	rm naughty-newt basic-newt button entry-box multiple-windows radio-button
