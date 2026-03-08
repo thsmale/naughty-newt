@@ -7,20 +7,6 @@ int naughtyNewtForm(void) {
     newtComponent radioButtonGuidance, radioButton[3];
     const char * naughtyNewtEntryValue;
     char * naughtyNewtCheckBoxValue;
-    // Init internal data structures & place terminal in raw mode
-    int ret = newtInit();
-    if (ret != 0) {
-        fprintf(stderr, "Failed to initialize Newt!\n");
-    }
-
-    // Make newt look a bit more fancy
-    newtCls();
-
-    // Newt windows must be destroyed in the opposite order they are created
-    ret = newtCenteredWindow(100, 17, "Newt or Nice");
-    if (ret != 0) {
-        fprintf(stderr, "Failed to create the centered window.\n");
-    }
 
     formGuidance = newtLabel(10, 1, "Find out if you are a naughty newt.");
 
@@ -56,14 +42,6 @@ int naughtyNewtForm(void) {
         NULL
     );
     newtRunForm(form);
-
-    // Display the default newt help line
-    newtPushHelpLine(NULL);
-
-    ret = newtFinished();
-    if (ret != 0) {
-        fprintf(stderr, "An error occurred while terminating newt.\n");
-    }
 
     // Print results from form
     printf("naughtyNewtEntryValue: %s\n", naughtyNewtEntryValue);
