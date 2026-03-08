@@ -26,7 +26,6 @@ int loading(void) {
         usleep(100000);
     }
 
-    // Form cannot be destroyed until it has used the value from the entry widget
     newtFormDestroy(form);
 
     return 0;
