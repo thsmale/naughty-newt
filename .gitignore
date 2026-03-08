@@ -1,0 +1,10 @@
+# Ignore all executables
+naughty-newt
+basic-newt
+button
+entry-box
+multiple-windows
+radio-button
+a.out
+
+*.swp
