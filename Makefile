@@ -1,7 +1,7 @@
 all: run run-naughty-newt run-button run-entry-box run-multiple-windows run-radio-button
 
 naughty-newt:
-	gcc form.c main.c -l newt -o naughty-newt
+	gcc form.c results.c main.c -l newt -o naughty-newt
 
 basic-newt:
 	gcc examples/basic-newt.c -l newt -o basic-newt
