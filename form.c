@@ -10,7 +10,7 @@ int naughtyNewtForm(struct FormData *formData) {
 
     naughtyNewtEntryLabel = newtLabel(10, 3, "Type naughty newt:");
     naughtyNewtEntry = newtEntry(
-        29, 3, NULL, 20, &formData->entryValue, NEWT_FLAG_SCROLL | NEWT_FLAG_RETURNEXIT
+        29, 3, NULL, 20, &formData->entryValue, NEWT_FLAG_SCROLL
     ); 
 
     // Default sequence is " *", alternatively, NULL could be passed.
