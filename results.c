@@ -2,7 +2,14 @@
 
 // Logic to detrmine if the user is a naughty newt
 int checkIfNaughty(struct FormData formData) {
-    int res = strcmp(formData.entryValue, "naughty newt");
+    // Lower case everything.
+    char *entryValue = strdup(formData.entryValue);
+    char *p = entryValue;
+    while (*p != '\0') {
+        *p = tolower(*p);
+        p++;
+    }
+    int res = strcmp(entryValue, "naughty newt");
     if (res != 0) {
         return 1;
     }

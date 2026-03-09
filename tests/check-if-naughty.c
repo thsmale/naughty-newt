@@ -13,6 +13,13 @@ void test_entry_value(void) {
         fprintf(stderr, "typing naughty newt follows instructions hence the user is not a naughty newt\n");
         exit(EXIT_FAILURE);
     }
+    // Uppercase NAUGHTY NEWT accepted as well
+    formData.entryValue = "NAUGHTY NEWT";
+    res = checkIfNaughty(formData);
+    if (res != 0) {
+        fprintf(stderr, "typing NAUGHTY NEWT follows instructions hence the user is not a naughty newt\n");
+        exit(EXIT_FAILURE);
+    }
     // not following instructions means you are a naughty newt
     formData.entryValue = "I'm a douchbag.";
     res = checkIfNaughty(formData);
