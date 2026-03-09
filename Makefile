@@ -1,4 +1,4 @@
-all: run run-naughty-newt run-button run-entry-box run-multiple-windows run-radio-button
+all: run run-naughty-newt run-button run-entry-box run-multiple-windows run-radio-button test
 
 naughty-newt:
 	gcc form.c loading.c results.c main.c -l newt -o naughty-newt
@@ -17,6 +17,9 @@ multiple-windows:
 
 radio-button:
 	gcc examples/radio-button.c -l newt -o radio-button
+
+test:
+	gcc form.c results.c tests/check-if-naughty.c -l newt -o test
 
 run: naughty-newt
 	./naughty-newt
@@ -39,5 +42,8 @@ run-multiple-windows: multiple-windows
 run-radio-button: radio-button
 	./radio-button
 
+run-test: test
+	./test
+
 clean:
-	rm naughty-newt basic-newt button entry-box multiple-windows radio-button
+	rm naughty-newt basic-newt button entry-box multiple-windows radio-button test

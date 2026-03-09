@@ -5,6 +5,7 @@
 #ifndef RESULTS_H
 #define RESULTS_H
 
+int checkIfNaughty(struct FormData);
 int naughtyNewtResults(struct FormData);
 
 #endif

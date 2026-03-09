@@ -1,27 +1,32 @@
 #include "results.h"
 
-int naughtyNewtResults(struct FormData formData) {
-    newtComponent form, formGuidance, exitButton;
-    newtComponent resultsTextbox;
-
-    formGuidance = newtLabel(10, 1, "Results");
-
-    // Logic to detrmine if the user is a naughty newt
-    int isNaughty = 0;
-    char *result = "You are a not a naughty newt.";
+// Logic to detrmine if the user is a naughty newt
+int checkIfNaughty(struct FormData formData) {
     int res = strcmp(formData.entryValue, "naughty newt");
     if (res != 0) {
-        isNaughty = 1;
+        return 1;
     }
 
     if (formData.checkBoxValue == '*') {
-        isNaughty = 1;
+        return 1;
     }
 
     if (formData.radioButtonValue != 0) {
-        isNaughty = 1;
+        return 1;
     }
 
+    return 0;
+}
+
+// Display the results of the form
+int naughtyNewtResults(struct FormData formData) {
+    newtComponent form, formGuidance, exitButton;
+    newtComponent resultsTextbox;
+    char *result = "You are not a naughty newt.";
+
+    formGuidance = newtLabel(10, 1, "Results");
+
+    int isNaughty = checkIfNaughty(formData);
     if (isNaughty) {
         result = "You are a naughty newt.";
     }
