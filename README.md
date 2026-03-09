@@ -28,11 +28,12 @@ There are also a few sample programs in [examples](./examples).
 If you would like to run all or one of the examples execute the following.
 ```sh
 make run all
-make run basic-newt
-make run button
-make run entry-box
-make run multiple-windows
-make run radio-button
+make run-basic-newt
+make run-button
+make run-entry-box
+make run-multiple-windows
+make run-radio-button
+make run-scale
 ```
 
 ## Tests
