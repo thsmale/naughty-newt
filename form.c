@@ -39,7 +39,17 @@ int naughtyNewtForm(struct FormData *formData) {
         cancelButton,
         NULL
     );
-    newtRunForm(form);
+    newtComponent buttonPressed = newtRunForm(form);
+    if (buttonPressed == cancelButton) {
+        newtFormDestroy(form);
+        newtPopWindow();
+        int ret = newtFinished();
+        if (ret != 0) {
+            fprintf(stderr, "Failed to terminate newt\n");
+            exit(EXIT_FAILURE);
+        }
+        exit(EXIT_SUCCESS);
+    }
 
     // Since og reference will be destroyed when the form is
     formData->entryValue = strdup(formData->entryValue);
