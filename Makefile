@@ -1,4 +1,4 @@
-all: run run-naughty-newt run-button run-entry-box run-multiple-windows run-radio-button test
+all: run run-naughty-newt run-basic-newt run-button run-entry-box run-multiple-windows run-radio-button run-scale run-test
 
 naughty-newt:
 	gcc src/form.c src/loading.c src/results.c src/main.c -l newt -o naughty-newt
