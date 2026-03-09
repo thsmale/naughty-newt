@@ -83,10 +83,39 @@ void test_radio_button(void) {
     }
 }
 
+// Some of these may be covered already above, sanity check :/
+void test_different_combinations(void) {
+    struct FormData a = { "naughty newt", '*', 0 };
+    int res = checkIfNaughty(a);
+    if (res != 1) {
+        fprintf(stderr, "Test should fail since user selected they are a naughty newt.\n");
+        exit(EXIT_FAILURE);
+    }
+    struct FormData b = { "naughty newt", ' ', 0 };
+    res = checkIfNaughty(b);
+    if (res != 0) {
+        fprintf(stderr, "Test should pass since user followed instructions.\n");
+        exit(EXIT_FAILURE);
+    }
+    struct FormData c = { "poo poo", ' ', 0 };
+    res = checkIfNaughty(c);
+    if (res != 1) {
+        fprintf(stderr, "Test should fail since user didn't type naughty newt.\n");
+        exit(EXIT_FAILURE);
+    }
+    struct FormData d = { "naughty newt", ' ', 1 };
+    res = checkIfNaughty(d);
+    if (res != 1) {
+        fprintf(stderr, "Test should fail since user selected gecko.\n");
+        exit(EXIT_FAILURE);
+    }
+}
+
 int main(void) {
     test_entry_value();
     test_checkbox();
     test_radio_button();
+    test_different_combinations();
     printf("All unit tests for checkIfNaughty passed\n");
     return 0;
 }
