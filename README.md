@@ -25,7 +25,7 @@ The following links provide more information about the newt package.
 
 ## Examples
 There are also a few sample programs in [examples](./examples).
-If you would like to run one of the examples execute the following.
+If you would like to run all or one of the examples execute the following.
 ```sh
 make run all
 make run basic-newt

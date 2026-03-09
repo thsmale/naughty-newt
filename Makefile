@@ -18,6 +18,9 @@ multiple-windows:
 radio-button:
 	gcc examples/radio-button.c -l newt -o radio-button
 
+scale:
+	gcc examples/scale.c -l newt -o scale
+
 test:
 	gcc form.c results.c tests/check-if-naughty.c -l newt -o test
 
@@ -42,8 +45,11 @@ run-multiple-windows: multiple-windows
 run-radio-button: radio-button
 	./radio-button
 
+run-scale: scale
+	./scale
+
 run-test: test
 	./test
 
 clean:
-	rm naughty-newt basic-newt button entry-box multiple-windows radio-button test
+	rm naughty-newt basic-newt button entry-box multiple-windows radio-button scale test
