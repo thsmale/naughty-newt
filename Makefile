@@ -1,7 +1,7 @@
 all: run run-naughty-newt run-button run-entry-box run-multiple-windows run-radio-button test
 
 naughty-newt:
-	gcc form.c loading.c results.c main.c -l newt -o naughty-newt
+	gcc src/form.c src/loading.c src/results.c src/main.c -l newt -o naughty-newt
 
 basic-newt:
 	gcc examples/basic-newt.c -l newt -o basic-newt
@@ -22,7 +22,7 @@ scale:
 	gcc examples/scale.c -l newt -o scale
 
 test:
-	gcc form.c results.c tests/check-if-naughty.c -l newt -o test
+	gcc src/form.c src/results.c tests/check-if-naughty.c -l newt -o test
 
 run: naughty-newt
 	./naughty-newt

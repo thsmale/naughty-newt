@@ -1,6 +1,6 @@
 #include<stdio.h>
-#include "../form.h"
-#include "../results.h"
+#include "../src/form.h"
+#include "../src/results.h"
 
 void test_entry_value(void) {
     // typing naughty newt as insructed means you are not a naughty newt
